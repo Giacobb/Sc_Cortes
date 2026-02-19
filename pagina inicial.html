@@ -8,6 +8,7 @@
       <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
       </style>
+       <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div>
@@ -16,8 +17,7 @@
 
     <nav>
         <ul>
-            <li><a href="#">Serviços</a></li>
-            <li><a href="#">Produtos</a></li>
+            <li><a href="">Serviços</a></li>
             <li><a href="#">Redes Sociais</a></li>
             <li><a href="#">•••</a></li>
         </ul>
@@ -25,18 +25,25 @@
 </header>
 
 <section class="banner">
-    <img src="fotos/cabelo1.jpg" width="36px" alt="Corte de cabelo">
-</section>
-    <div class="slider-dots">
-    <span class="dot active"></span>
-    <span class="dot"></span>
-    <span class="dot"></span>
-    <span class="dot"></span>
-</div>
+
+    <div class="overlay"></div>
+
+    <div class="slider">
+
+        <img src="fotos/cabelo1.jpg" class="slide active">
+        <img src="fotos/A.png" class="slide">
+        <img src="fotos/nevou.jpeg" class="slide">
 
     </div>
-<!DOCTYPE html>
-<html lang="pt-br">
+
+    <div class="banner-content">
+        <h1>Seu estilo começa aqui</h1>
+        <p>Cortes modernos • Barba • Estilo</p>
+        <a href="servicos.php" class="btn-banner">Agende Agora</a>
+    </div>
+
+</section>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -96,7 +103,7 @@
     </div>
 
     <div class="ver-mais">
-        <button class="btn-ver">ver mais</button>
+        <button class="btn-ver"><a href="agendar.html" class="btn-ver">Ver mais</a></button>
     </div>
 
 </section>
@@ -128,7 +135,7 @@
             <div class="icon"><img src="fotos/olho.png" width="100px" height="100px" alt=""></div>
             <h3>Design de Sobrancelha</h3>
             <p>
-                Deixe sua sobrancelha no estilo com a King of Kings!
+                Deixe sua sobrancelha no estilo com a <strong>SC Cortes!</strong>
             </p>
         </div>
 
@@ -157,6 +164,45 @@
 
 </section>
 
+<footer>
+        <div class="footer-container">
+
+            <div class="footer-left">
+                <h2>SC Cortes Barber Shop</h2>
+                <p class="sub">Cortes modernos • Barba • Estilo masculino</p>
+
+                <p class="frase">
+                    Seu estilo começa no corte.<br>
+                    Sua confiança começa aqui.
+                </p>
+            </div>
+
+            <div class="footer-right">
+                <h3>📍 Contato</h3>
+                <p>📱 Whatsapp: (19) 99999-9999</p>
+                <p>📌 Americana – SP</p>
+                <p>📸 Instagram: @sccortes</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © <?php echo date("Y"); ?> SC Cortes – Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+let slides = document.querySelectorAll('.slide');
+let current = 0;
+
+function nextSlide() {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+}
+
+setInterval(nextSlide, 4000); // troca a cada 4 segundos
+</script>
 
 
 
